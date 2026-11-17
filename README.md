@@ -102,3 +102,34 @@ All text-motion timing, distances and the reading zone are configured in `src/co
 ## Native CSS motion update
 
 The banner's staggered slide entrance is restored. Other homepage text now uses native CSS view timelines (`animation-timeline: view(block)` with an entry-to-focus range) in supporting browsers, so scrolling directly controls its slide and opacity without waiting for React callbacks. The previous JavaScript scroll implementation remains only as a fallback where view timelines are unsupported. Both implementations exclude banner text to avoid double animation, and reduced-motion settings disable motion. This supersedes the earlier removal of the banner entrance. Live browser verification is still pending; a browser name and preview URL have been requested to diagnose the reported difference between source changes and the user's screen.
+
+
+## Local reflective sphere banner (prompt/3.js)
+
+The supplied source is now represented by a local native WebGL scene in the homepage banner; there is no iframe or runtime CDN. The scene preserves its central idea: eighteen reflective gray/white/accent spheres attracted toward the centre, simple collisions, pointer repulsion and click/Enter/Space accent cycling. The site copy and navigation remain above the visual. The photographic banner stays as a fallback if WebGL fails.
+
+- `src/components/visuals/sphere-banner-scene.tsx`: client canvas and lazy renderer loading.
+- `src/lib/sphere-renderer.ts`: local mesh generation, studio-style reflective shaders, camera, resize/render lifecycle and input.
+- `src/lib/sphere-physics.ts`: bounded attraction, contacts and pointer interaction.
+- `src/config/sphere-scene.ts`: sphere count/radius, colours, camera and pixel-ratio budget.
+- `src/content/homepage.ts`: scene instructions and fallback copy.
+
+This is an adaptation of the supplied visual, not a verbatim execution of the WebGPU/React Three Fiber source. That reference imports an absent `./effects/SSGINode`, assigns an undeclared `finalColor`, and depends on Three.js, Fiber, Drei, Rapier and maath, which are not installed. npm package retrieval failed with DNS/network restrictions. The local version therefore uses native WebGL with procedural studio reflections and a small sphere simulation; it does not reproduce the source's SSR/SSGI/bloom/temporal-AA post-processing. No dependencies were added, and `prompt/3.js` remains unmodified. Reference files under `prompt/` are excluded from application linting.
+
+The renderer caps pixel ratio, suspends offscreen/in hidden tabs, renders a static view for reduced-motion users and disposes graphics resources/listeners when unmounted. Tests cover the reference's sphere distribution, bounded/non-overlapping simulation and coincident-pointer handling. All ten tests and the production build pass. Live shader/rendering verification remains incomplete: the browser access host again reported unavailable. The build verifies TypeScript and bundling, not visual fidelity or browser GPU support.
+
+
+## Pharmaceutical molecular art direction
+
+The banner's loose sphere pile is now an abstract ball-and-stick scaffold with two connected rings, smaller atom-sized spheres, nineteen rounded bonds and a single highlighted inspection site. Pointer movement tilts the connected structure instead of scattering atoms; clicking/Enter/Space moves the highlight between configured sites. The palette uses slate, ice-white and the site's amber accent rather than cycling neon colours. A caption explicitly identifies the model as illustrative, not a specific compound.
+
+Structure and bond data live in `src/lib/molecular-model.ts`; `src/config/sphere-scene.ts` controls colours, bond thickness and inspection sites. The renderer reuses its sphere geometry to draw rounded bonds with correct transformed normals. The simulation keeps the scaffold together while gently rotating. Tests verify graph connectivity, a single highlighted site, bounded positions, stable bond lengths and pointer response. Browser GPU visual verification remains pending; the previous native WebGL fallback and lifecycle handling are preserved.
+
+## Integrated photographic/molecular banner
+
+The 3D canvas now requests alpha transparency and clears to transparent pixels, allowing the existing laboratory photograph to remain visible behind and between the atoms/bonds. The white scene background, rectangular fade mask, visible interaction instructions, molecular caption and fallback badge were removed. Accessible canvas instructions remain available to assistive technology. If WebGL fails, the photograph remains without a technical message overlay.
+
+The molecular viewport is smaller and positioned over the right side of the original photograph, with softened blue/ice materials, the existing amber highlight and a slight overall translucency. No new image or remote asset is needed. Pointer rotation and atom selection are retained. All ten tests, lint and production build pass. Final live compositing/visual verification remains pending under the existing browser tooling restriction.
+
+
+Molecule visibility refinement: the model now sits above the banner tint, and a server-rendered molecular first frame remains visible until a non-empty WebGL frame has been verified. If loading, shader initialization or graphics support fails, this molecular illustration remains instead of reverting to the photograph alone. No instruction badges were reintroduced. Initial WebGL draw errors are logged, and renderer resources are cleaned up on initialization failure. The model's slow rotation now oscillates through a presentation-friendly angle so it does not disappear edge-on. Live browser verification remains pending.

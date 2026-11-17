@@ -1,5 +1,8 @@
 export const homepage = {
   hero: {
+    spheres: {
+      instructions: 'Abstract ball-and-stick molecular model. Move the pointer to rotate the structure. Click, or focus and press Enter or Space, to highlight another atom. This is illustrative and does not represent a specific compound.',
+    },
     eyebrow: 'AVENOR RESEARCH / IMPURITY SCIENCE',
     title: 'A closer look.',
     accent: 'A clearer direction.',
