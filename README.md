@@ -33,7 +33,7 @@ All six routes remain available: Home, About, Expertise, Apparatus, Insights and
 - `src/lib/ripple-motion.ts`: bounded scroll acceleration, opening intensity and settling behaviour.
 - `src/components/sections/page-motion.tsx`: progressive section entrances.
 - `src/components/forms/`: local challenge handoff and enquiry validation.
-- `public/fonts/`: locally hosted fallback fonts. Work Sans is requested directly from Google Fonts by the root layout; Geist remains the local fallback.
+- `src/config/typography.ts`: the single project-wide font family, matching stylesheet URL and browser fallback. Files under `public/fonts/` are retained assets and are not loaded.
 - `public/images/`: locally saved original illustrative imagery. See [asset notes](public/images/ASSETS.md) for prompts and provenance.
 
 ## Verification
@@ -58,3 +58,9 @@ Ripple visibility fix: the ripple layer now sits above banner shading, idle cont
 ## Work Sans
 
 Work Sans is used site-wide for headings, navigation, forms and body text, with the existing text sizes retained. The variable 100–900 weight range is requested through a Google Fonts stylesheet in `src/app/layout.tsx`, with preconnections and `display=swap`. A local Geist fallback remains available if the stylesheet cannot load. The build environment cannot resolve external font-download hosts, so the Work Sans binary could not be self-hosted here; the browser downloads it directly. To self-host later, add the licensed font file under `public/fonts/` and switch to `next/font/local`. Live Work Sans rendering has not been browser-verified in this environment.
+
+## One project-wide font setting
+
+Change only `family` in `src/config/typography.ts` to select the site's font. That file derives both the Google Fonts stylesheet URL and the shared `--font-family` value. The root layout applies this variable to every route. All headings, body copy, buttons, navigation, form controls, captions, code and SVG text use that same token or inherit it. There are no separate heading/body font families or active Manrope/Geist loaders. Font sizes and weights stay separately controlled by the design tokens.
+
+Work Sans currently loads from Google Fonts, with Arial/system sans-serif only as a network fallback. External font downloads are blocked in the execution environment; actual browser font loading remains unverified. Historical fallback-font notes above are superseded by this configuration.
