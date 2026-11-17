@@ -1,0 +1,7 @@
+export const about = {
+    hero: { eyebrow: 'ABOUT THE COMPANY', title: 'Scientific thinking for complex pharmaceutical questions.', description: 'A research-oriented partner helping pharmaceutical teams explore impurity questions, understand analytical information and consider technical direction.' },
+    introduction: { eyebrow: 'OUR PERSPECTIVE', title: 'A question deserves a thoughtful investigation.', description: 'Our focus is working alongside pharmaceutical businesses on impurity-related analytical challenges. Through research, interpretation and technical discussion, the aim is to help teams clarify what needs to be understood and evaluated.' },
+    mindset: { eyebrow: 'SCIENTIFIC MINDSET', title: 'Curiosity, considered evidence and collaboration.', description: 'Begin with the question. Consider the available evidence in context. Make room for uncertainty. These principles describe an illustrative approach; the final methodology will be agreed with the client.' },
+    placeholders: [{ title: 'Our mission', description: 'To help pharmaceutical teams make sense of impurity-related questions through careful investigation and technical dialogue.' }, { title: 'Our vision', description: 'A more considered approach to complex analytical questions, built on curiosity, evidence and collaboration.' }],
+    team: { eyebrow: 'THE PEOPLE BEHIND THE QUESTIONS', title: 'Science is a collaborative discipline.', description: 'Bring the question, the observations and the uncertainties. We begin by understanding the context together.' },
+};
