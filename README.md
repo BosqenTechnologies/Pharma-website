@@ -64,3 +64,9 @@ Work Sans is used site-wide for headings, navigation, forms and body text, with 
 Change only `family` in `src/config/typography.ts` to select the site's font. That file derives both the Google Fonts stylesheet URL and the shared `--font-family` value. The root layout applies this variable to every route. All headings, body copy, buttons, navigation, form controls, captions, code and SVG text use that same token or inherit it. There are no separate heading/body font families or active Manrope/Geist loaders. Font sizes and weights stay separately controlled by the design tokens.
 
 Work Sans currently loads from Google Fonts, with Arial/system sans-serif only as a network fallback. External font downloads are blocked in the execution environment; actual browser font loading remains unverified. Historical fallback-font notes above are superseded by this configuration.
+
+## Homepage component motion
+
+The homepage now uses left/right slide-ins for split text, zoom entrances for photos and the apparatus count, staggered upward entrances for process steps/article cards, and a staggered hero introduction. Expertise descriptions animate when opened. `src/config/motion.ts` controls the viewport focus area; duration, distance, stagger and easing are central CSS tokens. On small screens, distances and stagger times are shorter.
+
+The focus observer reveals components inside the viewport's reading area. A separate exit observer resets them only after a complete viewport exit, allowing replay when scrolling back without making currently read content disappear. Keyboard focus reveals the relevant content immediately. With JavaScript unavailable, content stays visible; reduced-motion preferences disable movement, including when changed during the session. Live browser visual verification remains pending under the existing tooling restriction.
