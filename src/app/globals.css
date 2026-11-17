@@ -479,8 +479,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 }
 
 /* The photo and ripples share one intrinsic coordinate system at every crop. */
-.bottle-banner .film-images { container-type: size; }
-.bottle-photo-canvas {
+.lab-photo-banner .film-images { container-type: size; }
+.lab-photo-canvas {
   position: absolute;
   width: max(100cqw, calc(100cqh * 1672 / 941));
   aspect-ratio: 1672 / 941;
@@ -488,19 +488,19 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   left: 50%;
   transform: translate(-50%, -50%);
 }
-.bottle-banner .film-image { object-fit: cover; object-position: center; animation: none; transform: none; }
+.lab-photo-banner .film-image { object-fit: cover; object-position: center; animation: none; transform: none; }
 @media(max-width: 760px) {
-  .bottle-photo-canvas { left: 80%; transform: translate(-80%, -50%); }
-  .bottle-banner { min-height: 720px; }
-  .bottle-banner .film-content { padding-bottom: 70px; }
+  .lab-photo-canvas { left: 80%; transform: translate(-80%, -50%); }
+  .lab-photo-banner { min-height: 720px; }
+  .lab-photo-banner .film-content { padding-bottom: 70px; }
 }
 .bottle-ripple { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 
 /* Keep liquid highlights above the photo shading and below the headline. */
-.bottle-banner .film-images { z-index: -2; }
+.lab-photo-banner .film-images { z-index: -2; }
 .bottle-ripple-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; container-type: size; overflow: hidden; }
-.bottle-banner .film-content { position: relative; z-index: 1; }
+.lab-photo-banner .film-content { position: relative; z-index: 1; }
 .bottle-ripple { overflow: visible; }
 .bottle-wave { filter: drop-shadow(0 .5px .4px rgb(36 59 72 / .3)); }
 /* A CSS fallback keeps waves visible even before the scroll controller starts. */

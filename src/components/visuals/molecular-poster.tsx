@@ -6,9 +6,9 @@ export function MolecularPoster() {
   const project = (point: readonly number[]) => [320 + point[0] * 65, 300 - point[1] * 65];
   return <svg className="molecular-poster" viewBox="0 0 640 600" fill="none" aria-hidden="true" focusable="false">
     <defs>
-      <radialGradient id="molecular-poster-core" cx="30%" cy="25%" r="80%"><stop stopColor="#f4fbff"/><stop offset=".5" stopColor="#aec8d8"/><stop offset="1" stopColor="#45657d"/></radialGradient>
-      <radialGradient id="molecular-poster-light" cx="30%" cy="25%" r="80%"><stop stopColor="#ffffff"/><stop offset=".6" stopColor="#e2edf3"/><stop offset="1" stopColor="#829bab"/></radialGradient>
-      <radialGradient id="molecular-poster-accent" cx="30%" cy="25%" r="80%"><stop stopColor="#fff3de"/><stop offset=".55" stopColor="#fac38b"/><stop offset="1" stopColor="#ba7940"/></radialGradient>
+      <radialGradient id="molecular-poster-core" cx="30%" cy="25%" r="80%"><stop stopColor="#f4fbff"/><stop offset=".5" stopColor={sphereScene.core}/><stop offset="1" stopColor="#1b7fa9"/></radialGradient>
+      <radialGradient id="molecular-poster-light" cx="30%" cy="25%" r="80%"><stop stopColor="#ffffff"/><stop offset=".6" stopColor={sphereScene.light}/><stop offset="1" stopColor="#a7cedf"/></radialGradient>
+      <radialGradient id="molecular-poster-accent" cx="30%" cy="25%" r="80%"><stop stopColor="#fff3de"/><stop offset=".55" stopColor={sphereScene.accents[0]}/><stop offset="1" stopColor="#d39436"/></radialGradient>
     </defs>
     <g stroke={sphereScene.bond} strokeWidth="9" strokeLinecap="round">{modelBonds.map(([a,b]) => {
       const start=project(modelAtoms[a].position), end=project(modelAtoms[b].position);

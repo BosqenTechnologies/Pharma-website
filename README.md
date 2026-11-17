@@ -133,3 +133,10 @@ The molecular viewport is smaller and positioned over the right side of the orig
 
 
 Molecule visibility refinement: the model now sits above the banner tint, and a server-rendered molecular first frame remains visible until a non-empty WebGL frame has been verified. If loading, shader initialization or graphics support fails, this molecular illustration remains instead of reverting to the photograph alone. No instruction badges were reintroduced. Initial WebGL draw errors are logged, and renderer resources are cleaned up on initialization failure. The model's slow rotation now oscillates through a presentation-friendly angle so it does not disappear edge-on. Live browser verification remains pending.
+
+
+## Microscope banner and brighter molecular materials
+
+The homepage now uses `public/images/research-microscope-banner.png`, an original microscope/glass-slide image composed with clear space behind the molecular model. The bottle photo is preserved for other uses. No site palette or page background colours were changed. Model colours are brighter cyan-blue, pearl-white and amber; the static molecular first frame uses the same palette. The WebGL material exposure is slightly increased to keep it readable over the photograph.
+
+Hero asset/copy: `src/content/homepage.ts`. Model colours: `src/config/sphere-scene.ts`. Image provenance and full generation prompt: `public/images/ASSETS.md`. The photo is illustrative, not the company's actual laboratory. Browser compositing verification remains pending.

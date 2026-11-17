@@ -1,11 +1,11 @@
 /** Pharmaceutical-research art direction for the abstract molecular scene. */
 export const sphereScene = {
   count: 18,
-  accents: ['#fac38b'],
+  accents: ['#ffc36b'],
   inspectionAtoms: [16, 12, 14, 15],
-  dark: '#65879d',
-  light: '#e2edf3',
-  bond: '#b3c9d4',
+  core: '#42b9ed',
+  light: '#f3fbff',
+  bond: '#c8e3ee',
   bondRadius: .085,
   cameraDistance: 30,
   fieldOfView: 17.5,

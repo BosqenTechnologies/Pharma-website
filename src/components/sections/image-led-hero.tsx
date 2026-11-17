@@ -6,9 +6,9 @@ import { SphereBannerScene } from '@/components/visuals/sphere-banner-scene';
 export function ImageLedHero() {
   const copy = homepage.hero;
   return (
-    <section className="film-hero bottle-banner sphere-banner" aria-label={copy.eyebrow}>
+    <section className="film-hero lab-photo-banner sphere-banner" aria-label={copy.eyebrow}>
       <div className="film-images" aria-hidden="true">
-        <div className="bottle-photo-canvas">
+        <div className="lab-photo-canvas">
           <Image src={copy.image} alt="" fill sizes="100vw" preload className="film-image"/>
         </div>
       </div>

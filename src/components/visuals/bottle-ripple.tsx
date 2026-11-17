@@ -13,7 +13,7 @@ export function BottleRipple() {
     let motion = initialRippleMotion();
     let frame = 0;
     let previous = 0;
-    const hero = root.current?.closest('.bottle-banner');
+    const hero = root.current?.closest('.film-hero');
     const bounds = hero?.getBoundingClientRect();
     let visible = bounds ? bounds.bottom > 0 && bounds.top < window.innerHeight : true;
     let scrollY = window.scrollY;

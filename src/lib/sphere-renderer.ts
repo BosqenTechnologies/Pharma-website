@@ -38,6 +38,7 @@ void main() {
   vec3 reflection = studio(r);
   vec3 color = uColor * (0.32 + diffuse * 0.48) + reflection * mix(uColor * 0.6, vec3(0.8), fresnel) * 0.65;
   color += pow(max(dot(n, normalize(v + normalize(vec3(-0.5, 1.0, 1.0)))), 0.0), 90.0) * 0.8;
+  color *= 1.25;
   color = color / (color + vec3(1.0));
   gl_FragColor = vec4(pow(color, vec3(1.0 / 2.2)), 1.0);
 }`;
@@ -104,7 +105,7 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
   // Clear to transparency so the original photograph remains the scene backdrop.
   gl.clearColor(0, 0, 0, 0);
   const bodies = createSphereBodies(config.count);
-  const colors = bodies.map(body => rgb(body.accent ? config.accents[0] : body.light ? config.light : config.dark));
+  const colors = bodies.map(body => rgb(body.accent ? config.accents[0] : body.light ? config.light : config.core));
   const pointer: SpherePointer = { x: 0, y: 0, active: false };
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let accent = 0, previous = 0, time = 0, frame = 0, visible = true, disposed = false;
@@ -180,7 +181,7 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     previous = now; time += dt;
     stepSphereBodies(bodies, dt, time, pointer);
     bodies.forEach((body, index) => {
-      const target = rgb(index === config.inspectionAtoms[accent] ? config.accents[0] : body.light ? config.light : config.dark);
+      const target = rgb(index === config.inspectionAtoms[accent] ? config.accents[0] : body.light ? config.light : config.core);
       for (let axis = 0; axis < 3; axis++) colors[index][axis] += (target[axis] - colors[index][axis]) * (1 - Math.exp(-dt * 5));
     });
     draw();
@@ -203,7 +204,7 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
   function cycle() {
     accent = (accent + 1) % config.inspectionAtoms.length;
     if (preference.matches) {
-      bodies.forEach((body, index) => { colors[index] = rgb(index === config.inspectionAtoms[accent] ? config.accents[0] : body.light ? config.light : config.dark); });
+      bodies.forEach((body, index) => { colors[index] = rgb(index === config.inspectionAtoms[accent] ? config.accents[0] : body.light ? config.light : config.core); });
       draw();
     }
   }
