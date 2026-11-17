@@ -13,9 +13,9 @@ Open http://localhost:3000. Checks: `npm test`, `npm run lint`, `npm run build`.
 
 ## Current design
 
-The homepage was rebuilt around original laboratory photographs, large Manrope headlines, readable Geist body text and a glacier-blue, graphite and apricot palette. The previous 3D model, pinned scroll sequence and their unused files were removed.
+The homepage was rebuilt around original laboratory photographs, Work Sans headlines and body text and a glacier-blue, graphite and apricot palette. The previous 3D model, pinned scroll sequence and their unused files were removed.
 
-The hero keeps the original bottle photograph fixed, with a droplet falling inside the vial and a small liquid-surface ripple. The photograph and SVG share one coordinate system, keeping the effect aligned as the banner crops on mobile and desktop. There are no slideshow or pause controls. This is a decorative CSS/SVG effect, not video or interactive 3D. Additional motion includes subtle image zoom on hover, section entrances and native expandable expertise descriptions. Reduced-motion preferences disable visual animation. Core sections remain visible without animation JavaScript.
+The hero keeps the original bottle photograph fixed, with liquid-surface ripples inside the vial. The photograph and SVG share one coordinate system, keeping the effect aligned as the banner crops on mobile and desktop. There are no slideshow or pause controls. This is a decorative CSS/SVG effect, not video or interactive 3D. Additional motion includes subtle image zoom on hover, section entrances and native expandable expertise descriptions. Reduced-motion preferences disable visual animation. Core sections remain visible without animation JavaScript.
 
 All six routes remain available: Home, About, Expertise, Apparatus, Insights and Contact. The apparatus catalogue supports search, technique filters, pagination, expandable entries and enquiry prefill. It contains 12 illustrative records; the client's planned collection figure is 600+. Tests cover a separate 607-record fixture.
 
@@ -29,10 +29,11 @@ All six routes remain available: Home, About, Expertise, Apparatus, Insights and
 - `src/app/globals.css`: the replacement design system, central palette/type tokens and responsive layouts.
 - `src/components/sections/rebuilt-homepage.tsx`: modular homepage composition.
 - `src/components/sections/image-led-hero.tsx`: fixed bottle banner.
-- `src/components/visuals/bottle-droplet.tsx`: photograph-aligned droplet and ripple artwork.
+- `src/components/visuals/bottle-ripple.tsx`: photograph-aligned ripples that respond to scrolling.
+- `src/lib/ripple-motion.ts`: bounded scroll acceleration, opening intensity and settling behaviour.
 - `src/components/sections/page-motion.tsx`: progressive section entrances.
 - `src/components/forms/`: local challenge handoff and enquiry validation.
-- `public/fonts/`: self-hosted Manrope and Geist; Manrope's OFL licence is included.
+- `public/fonts/`: locally hosted fallback fonts. Work Sans is requested directly from Google Fonts by the root layout; Geist remains the local fallback.
 - `public/images/`: locally saved original illustrative imagery. See [asset notes](public/images/ASSETS.md) for prompts and provenance.
 
 ## Verification
@@ -48,4 +49,12 @@ No new dependencies, backend services, CMS, analytics or deployment were added. 
 
 All five inner pages now use illustrated headers. About adds photographic mindset/collaboration sections, Expertise pairs each entry with imagery, Insights includes photographic article covers, Apparatus adds a technique-led introduction, and Contact includes a visual preparation guide. Image metadata and captions are centralised in `src/content/visuals.ts`; the shared figure is `src/components/ui/editorial-image.tsx`.
 
-The homepage slideshow has been replaced with a fixed bottle banner and a repeating droplet/ripple effect inside the photographed vial. Slideshow controls, timers and their obsolete tests were removed. CSS container units keep the image and effect in the same coordinate system. The effect is decorative, needs no JavaScript and is hidden under reduced-motion preferences. Live browser visual verification remains pending under the existing tooling restriction.
+The homepage slideshow has been replaced with a fixed bottle banner and repeating liquid-surface ripples inside the photographed vial. Slideshow controls, timers and their obsolete tests were removed. CSS container units keep the image and effect in the same coordinate system. The effect is decorative and remains static under reduced-motion preferences. It starts with a stronger wave, accelerates with scrolling in either direction, and smoothly settles to a gentle baseline. Animation runs only while the hero is visible and the tab is active. Live browser visual verification remains pending under the existing tooling restriction.
+
+Ripple verification: three motion tests cover opening intensity, scroll acceleration in both directions, settling and bounded motion after large scroll jumps. All six tests, lint and production build pass. Live visual verification remains pending under the existing browser tooling restriction.
+
+Ripple visibility fix: the ripple layer now sits above banner shading, idle contrast is stronger, startup observes the actual hero rather than the SVG, and a CSS fallback animates before the scroll controller starts. Reduced-motion users retain a static surface highlight. A new test checks that at least one ring remains clearly visible at every phase; all seven tests, lint and build pass. Live browser visual verification remains pending.
+
+## Work Sans
+
+Work Sans is used site-wide for headings, navigation, forms and body text, with the existing text sizes retained. The variable 100–900 weight range is requested through a Google Fonts stylesheet in `src/app/layout.tsx`, with preconnections and `display=swap`. A local Geist fallback remains available if the stylesheet cannot load. The build environment cannot resolve external font-download hosts, so the Work Sans binary could not be self-hosted here; the browser downloads it directly. To self-host later, add the licensed font file under `public/fonts/` and switch to `next/font/local`. Live Work Sans rendering has not been browser-verified in this environment.

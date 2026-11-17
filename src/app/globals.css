@@ -11,10 +11,12 @@
   --dark-copy: #c6d4de;
   --border: #d5e0e7;
   --accent: #fac38b;
+  --water-highlight: #f0f7fa;
+  --water-reflection: #b7cbd5;
   --accent-ink: #34291e;
   --error: #a33333;
-  --font-body: var(--font-geist), Arial, sans-serif;
-  --font-heading: var(--font-manrope), var(--font-geist), sans-serif;
+  --font-body: "Work Sans", var(--font-geist), Arial, sans-serif;
+  --font-heading: "Work Sans", var(--font-geist), sans-serif;
   --type-display: clamp(48px, 6.5vw, 94px);
   --type-heading: clamp(34px, 4.1vw, 58px);
   --type-body: 17px;
@@ -476,7 +478,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   .film-image { animation: none !important; transform: none !important; }
 }
 
-/* The photo and droplet share one intrinsic coordinate system at every crop. */
+/* The photo and ripples share one intrinsic coordinate system at every crop. */
 .bottle-banner .film-images { container-type: size; }
 .bottle-photo-canvas {
   position: absolute;
@@ -487,35 +489,31 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   transform: translate(-50%, -50%);
 }
 .bottle-banner .film-image { object-fit: cover; object-position: center; animation: none; transform: none; }
-.bottle-droplet { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.vial-falling-drop { opacity: 0; animation: vial-drop-fall 3.8s ease-in infinite; }
-.vial-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.ripple-one { animation: vial-liquid-ripple 3.8s ease-out infinite; }
-.ripple-two { animation: vial-liquid-ripple 3.8s .16s ease-out infinite; }
-.vial-impact { opacity: 0; animation: vial-drop-impact 3.8s ease-out infinite; }
-@keyframes vial-drop-fall {
-  0%, 12% { opacity: 0; transform: translateY(0) scale(.6); }
-  18% { opacity: .95; transform: translateY(3px) scale(.8); }
-  40% { opacity: 1; transform: translateY(105px) scale(.95, 1.12); }
-  43% { opacity: 0; transform: translateY(115px) scale(1.15, .45); }
-  100% { opacity: 0; transform: translateY(115px); }
-}
-@keyframes vial-liquid-ripple {
-  0%, 39% { opacity: 0; transform: scale(.08); }
-  43% { opacity: .85; transform: scale(.15); }
-  68% { opacity: .35; transform: scale(.9); }
-  83%, 100% { opacity: 0; transform: scale(1.08); }
-}
-@keyframes vial-drop-impact {
-  0%, 39% { opacity: 0; }
-  42% { opacity: .8; }
-  49%, 100% { opacity: 0; }
-}
 @media(max-width: 760px) {
   .bottle-photo-canvas { left: 80%; transform: translate(-80%, -50%); }
   .bottle-banner { min-height: 720px; }
   .bottle-banner .film-content { padding-bottom: 70px; }
 }
 @media(prefers-reduced-motion: reduce) {
-  .vial-falling-drop, .vial-ripple, .vial-impact { animation: none !important; opacity: 0; }
+}
+.bottle-ripple { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+
+/* Keep liquid highlights above the photo shading and below the headline. */
+.bottle-banner .film-images { z-index: -2; }
+.bottle-ripple-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; container-type: size; overflow: hidden; }
+.bottle-banner .film-content { position: relative; z-index: 1; }
+.bottle-ripple { overflow: visible; }
+.bottle-wave { filter: drop-shadow(0 .5px .4px rgb(36 59 72 / .3)); }
+/* A CSS fallback keeps waves visible even before the scroll controller starts. */
+.bottle-ripple:not([data-motion=running]) .bottle-wave { transform-box: fill-box; transform-origin: center; animation: bottle-wave-fallback 3.2s linear infinite; }
+.bottle-ripple:not([data-motion=running]) .wave-1 { animation-delay: -1.06s; }
+.bottle-ripple:not([data-motion=running]) .wave-2 { animation-delay: -2.13s; }
+@keyframes bottle-wave-fallback {
+  0% { transform: scale(.2); opacity: .9; }
+  75% { opacity: .65; }
+  100% { transform: scale(1.18); opacity: .15; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .bottle-ripple .bottle-wave { animation: none !important; transform: none !important; }
 }
