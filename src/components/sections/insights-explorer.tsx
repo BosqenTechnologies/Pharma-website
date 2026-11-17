@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { SmoothImage as Image } from '@/components/ui/smooth-image';
 import { useState } from 'react';
 import { insights, insightsUI } from '@/content/insights';
 import { insightVisuals } from '@/content/visuals';

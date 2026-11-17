@@ -70,3 +70,35 @@ Work Sans currently loads from Google Fonts, with Arial/system sans-serif only a
 The homepage now uses left/right slide-ins for split text, zoom entrances for photos and the apparatus count, staggered upward entrances for process steps/article cards, and a staggered hero introduction. Expertise descriptions animate when opened. `src/config/motion.ts` controls the viewport focus area; duration, distance, stagger and easing are central CSS tokens. On small screens, distances and stagger times are shorter.
 
 The focus observer reveals components inside the viewport's reading area. A separate exit observer resets them only after a complete viewport exit, allowing replay when scrolling back without making currently read content disappear. Keyboard focus reveals the relevant content immediately. With JavaScript unavailable, content stays visible; reduced-motion preferences disable movement, including when changed during the session. Live browser visual verification remains pending under the existing tooling restriction.
+
+
+Below-banner reveal refinement: the introduction heading and supporting copy now slide upward with staggered timing as they enter the reading area; the expertise block slides in from the right. The initial visibility check no longer treats a sliver at the bottom of the screen as already revealed.
+
+`src/components/sections/expertise-accordion.tsx` implements the Follow the evidence tiles as native named details/summary controls with one open item. Selecting another closes the previous item. Opening uses a gentle content entrance; hover and keyboard focus create a soft radial highlight, and the open tile has a persistent accent. Native summary controls provide keyboard and expanded-state semantics; the browser handles closed-panel visibility. Reduced-motion preferences suppress movement. Live visual verification remains pending under the existing browser tooling restriction.
+
+Accordion opening fix: native `details`/`summary` now handles click and keyboard toggling without React state. A shared `name` closes the previous tile, with an `onToggle` compatibility fallback. Removed the custom hidden/inert panel and zero-height grid rules. Hover ripple and open-tile highlighting remain. Lint/build and generated-markup checks pass; live browser verification remains pending.
+
+
+Accordion layout refinement: the expertise photograph now has an independent responsive height and aligns to the top of the grid, so opening a tile cannot stretch or recrop it. Supported browsers animate the native details content height and opacity over 420ms, including closing; other browsers retain native toggling with the existing content entrance. Reduced-motion preferences disable the transition. The native exclusive accordion and hover ripple remain unchanged. Browser visual verification remains pending.
+
+
+Image-loading refinement: all photographs use `src/components/ui/smooth-image.tsx` for an 800ms blur-to-focus reveal after decoding. Cached images are handled explicitly, and image-frame dimensions remain reserved to prevent layout shifts. Image-bearing scroll blocks reveal once rather than being hidden and replayed on viewport exit. Text-only scroll reveals retain their existing behaviour. Reduced-motion and no-JavaScript fallbacks remain available. Browser visual verification remains pending.
+
+
+Blur-to-focus refinement: photographs now resolve from a restrained 7px blur to full sharpness over 800ms instead of fading from transparent. Cached images remain immediately sharp to avoid replay flicker. Change `--image-focus-blur` and `--image-focus-duration` in the root CSS tokens to tune the shared effect. Reduced-motion users receive a sharp image without transition. Live browser visual verification remains pending.
+
+The below-banner introduction now uses opposing horizontal entrances: the eyebrow/heading slide in from the left and the supporting paragraph/CTA from the right, with a short stagger. Both are triggered by the existing reading-area observer and remain visible while in view. The effect is shorter on mobile and disabled for reduced motion.
+
+Introduction trigger fix: intersection callbacks now check the actual intersection ratio, rather than accepting `isIntersecting` alone. The introduction requires 35% visibility in the reading area and uses explicit opposing keyframe entrances, including when initially in view. This avoids skipping transitions when hidden/visible styles are set in the same rendering frame. Reduced-motion handling is preserved.
+
+
+## Current homepage text motion (supersedes earlier introduction experiments)
+
+The introduction-specific thresholds, keyframes and hero text load animations have been reverted. `PageMotion` now discovers all homepage headings, paragraphs, captions, technique labels and accordion titles automatically. Only real scroll events trigger position checks, batched once per animation frame. Text entering the reading zone receives a left/right slide through the Web Animations API. It is not hidden beforehand, does not animate on mount, and stays steady until it has completely left the viewport. Scrolling back can replay it. Image blocks keep their one-time entrances, and decoded-image loading/ripple/accordion behaviours are unchanged.
+
+All text-motion timing, distances and the reading zone are configured in `src/config/motion.ts`. Reduced-motion settings cancel active animations, and keyboard-focused controls stay steady. Browser visual verification remains pending under the existing tooling restriction.
+
+
+## Native CSS motion update
+
+The banner's staggered slide entrance is restored. Other homepage text now uses native CSS view timelines (`animation-timeline: view(block)` with an entry-to-focus range) in supporting browsers, so scrolling directly controls its slide and opacity without waiting for React callbacks. The previous JavaScript scroll implementation remains only as a fallback where view timelines are unsupported. Both implementations exclude banner text to avoid double animation, and reduced-motion settings disable motion. This supersedes the earlier removal of the banner entrance. Live browser verification is still pending; a browser name and preview URL have been requested to diagnose the reported difference between source changes and the user's screen.

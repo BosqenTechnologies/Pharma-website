@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { SmoothImage as Image } from '@/components/ui/smooth-image';
 import type { EditorialImage as ImageData } from '@/content/visuals';
 
 export function EditorialImage({ image, className = '' }: { image: ImageData; className?: string }) {

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { SmoothImage as Image } from '@/components/ui/smooth-image';
 import { homepage } from '@/content/homepage';
 import { Button } from '@/components/ui/primitives';
 import { BottleRipple } from '@/components/visuals/bottle-ripple';
