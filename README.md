@@ -140,3 +140,10 @@ Molecule visibility refinement: the model now sits above the banner tint, and a 
 The homepage now uses `public/images/research-microscope-banner.png`, an original microscope/glass-slide image composed with clear space behind the molecular model. The bottle photo is preserved for other uses. No site palette or page background colours were changed. Model colours are brighter cyan-blue, pearl-white and amber; the static molecular first frame uses the same palette. The WebGL material exposure is slightly increased to keep it readable over the photograph.
 
 Hero asset/copy: `src/content/homepage.ts`. Model colours: `src/config/sphere-scene.ts`. Image provenance and full generation prompt: `public/images/ASSETS.md`. The photo is illustrative, not the company's actual laboratory. Browser compositing verification remains pending.
+
+
+## Consistent molecular brightness and optical-glass background
+
+The live shader no longer applies the old Reinhard tone map and additional gamma adjustment to the already display-referred palette. A bright neutral fill preserves the configured atom colours, with restrained highlights/reflections rather than dark studio shading. Fill and reflection strength are centralised in `src/config/sphere-scene.ts`. This addresses the brightness drop when the static molecular poster hands off to the live renderer; final visual colour matching still requires browser review.
+
+The hero now uses `public/images/research-optical-banner.png`: an original optical-glass prism/workbench composition with a quieter central/right area for the model. The microscope image is retained as an alternative. The site's palette and layout are unchanged. Full prompt and provenance are in `public/images/ASSETS.md`. Browser GPU/compositing verification remains pending.

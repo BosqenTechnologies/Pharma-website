@@ -9,8 +9,8 @@ export const homepage = {
     description: 'Pharmaceutical impurity research, analytical investigation and considered technical advice. Starting with your question.',
     primary: { label: 'Discuss your challenge', href: '/contact' },
     secondary: { label: 'Discover our approach', href: '#our-perspective' },
-    image: '/images/research-microscope-banner.png',
-    alt: 'Illustrative microscope objective and glass slide with open laboratory space behind the molecular model',
+    image: '/images/research-optical-banner.png',
+    alt: 'Illustrative optical-glass prism and laboratory workbench with open space for the molecular model',
     imageNote: 'Original illustrative laboratory imagery',
 
   },

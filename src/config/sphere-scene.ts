@@ -10,4 +10,6 @@ export const sphereScene = {
   cameraDistance: 30,
   fieldOfView: 17.5,
   maxPixelRatio: 1.3,
+  fillLight: .86,
+  reflectionStrength: .02,
 };

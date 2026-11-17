@@ -20,6 +20,8 @@ const fragmentSource = `
 precision highp float;
 uniform vec3 uColor;
 uniform vec3 uCamera;
+uniform float uFillLight;
+uniform float uReflectionStrength;
 varying vec3 vNormal;
 varying vec3 vWorld;
 vec3 studio(vec3 r) {
@@ -36,11 +38,13 @@ void main() {
   float fresnel = pow(1.0 - max(dot(n, v), 0.0), 4.0);
   float diffuse = max(dot(n, normalize(vec3(-0.5, 1.0, 1.0))), 0.0);
   vec3 reflection = studio(r);
-  vec3 color = uColor * (0.32 + diffuse * 0.48) + reflection * mix(uColor * 0.6, vec3(0.8), fresnel) * 0.65;
-  color += pow(max(dot(n, normalize(v + normalize(vec3(-0.5, 1.0, 1.0)))), 0.0), 90.0) * 0.8;
-  color *= 1.25;
-  color = color / (color + vec3(1.0));
-  gl_FragColor = vec4(pow(color, vec3(1.0 / 2.2)), 1.0);
+  // The palette is already display-referred RGB. Preserve it instead of applying
+  // another tone-map/gamma pass that made the bright first frame turn gray.
+  vec3 color = uColor * (uFillLight + (1.0 - uFillLight) * diffuse);
+  float specular = pow(max(dot(n, normalize(v + normalize(vec3(-0.5, 1.0, 1.0)))), 0.0), 90.0);
+  color = mix(color, vec3(1.0), clamp(specular * 0.5 + fresnel * 0.12, 0.0, 0.7));
+  color += reflection * uReflectionStrength;
+  gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }`;
 
 function rgb(hex: string): [number, number, number] {
@@ -102,6 +106,8 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
   const bondColor = rgb(config.bond);
   const color = gl.getUniformLocation(program, 'uColor');
   gl.uniform3f(gl.getUniformLocation(program, 'uCamera'), 0, 0, config.cameraDistance);
+  gl.uniform1f(gl.getUniformLocation(program, 'uFillLight'), config.fillLight);
+  gl.uniform1f(gl.getUniformLocation(program, 'uReflectionStrength'), config.reflectionStrength);
   // Clear to transparency so the original photograph remains the scene backdrop.
   gl.clearColor(0, 0, 0, 0);
   const bodies = createSphereBodies(config.count);
