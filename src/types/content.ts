@@ -32,7 +32,6 @@ export interface ExpertiseItem {
     summary: string;
     description: string;
     topics: string[];
-    draft: boolean;
 }
 export interface Insight {
     id: string;
@@ -40,7 +39,6 @@ export interface Insight {
     topic: string;
     summary: string;
     readingTime: string;
-    draft: boolean;
 }
 export interface ContactFields {
     name: string;

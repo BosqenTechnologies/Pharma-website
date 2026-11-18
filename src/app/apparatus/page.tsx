@@ -18,16 +18,18 @@ async function SearchableCatalogue({ searchParams }: { searchParams: CatalogueSe
 export default function ApparatusPage({ searchParams }: { searchParams: CatalogueSearch }) {
   return <>
     <PageHero data={apparatusPage} image={pageVisuals.apparatus} />
-    <section className="apparatus-intro-band"><div className="container apparatus-intro-grid"><EditorialImage image={pageVisuals.about}/><div><p className="eyebrow">{visualCopy.apparatus.eyebrow}</p><h2>{visualCopy.apparatus.title}</h2><p>{visualCopy.apparatus.description}</p><div className="apparatus-category-links">{visualCopy.apparatus.categories.map(category => <Link href={`/apparatus?q=${encodeURIComponent(category)}`} key={category}>{category}<span aria-hidden="true">↗</span></Link>)}</div></div></div></section>
+    <section className="apparatus-intro-band"><div className="container apparatus-intro-grid"><EditorialImage image={pageVisuals.about}/><div><p className="eyebrow">{visualCopy.apparatus.eyebrow}</p><h2>{visualCopy.apparatus.title}</h2><p>{visualCopy.apparatus.description}</p><div className="apparatus-category-links">{visualCopy.apparatus.categories.map(category => <Link href={`/apparatus?q=${encodeURIComponent(category)}#apparatus-catalogue`} key={category}>{category}<span aria-hidden="true">↗</span></Link>)}</div></div></div></section>
     <section className="section">
       <div className="container">
         <div className="catalogue-introduction">
           <p className="catalogue-scale"><strong>{apparatusContent.plannedCount}</strong> {apparatusContent.plannedLabel}</p>
-          <p>{apparatusContent.note}</p>
+
         </div>
-        <Suspense fallback={<p role="status">{apparatusContent.loading}</p>}>
-          <SearchableCatalogue searchParams={searchParams} />
-        </Suspense>
+        <div id="apparatus-catalogue" tabIndex={-1}>
+          <Suspense fallback={<p role="status">{apparatusContent.loading}</p>}>
+            <SearchableCatalogue searchParams={searchParams} />
+          </Suspense>
+        </div>
       </div>
     </section>
     <CollaborationCTA />

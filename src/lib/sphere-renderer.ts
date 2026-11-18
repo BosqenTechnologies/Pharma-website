@@ -1,4 +1,4 @@
-import { modelBonds } from '@/lib/molecular-model';
+import { helixBonds, modelBonds } from '@/lib/molecular-model';
 import { sphereScene as config } from '@/config/sphere-scene';
 import { createSphereBodies, stepSphereBodies, type SpherePointer } from '@/lib/sphere-physics';
 
@@ -111,6 +111,10 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
   // Clear to transparency so the original photograph remains the scene backdrop.
   gl.clearColor(0, 0, 0, 0);
   const bodies = createSphereBodies(config.count);
+  const connections = [
+    ...modelBonds.map(([a, b]) => ({ a, b, helix: false })),
+    ...helixBonds.map(([a, b]) => ({ a, b, helix: true })),
+  ];
   const colors = bodies.map(body => rgb(body.accent ? config.accents[0] : body.light ? config.light : config.core));
   const pointer: SpherePointer = { x: 0, y: 0, active: false };
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,7 +128,11 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT);
     // Render rounded bonds using the same geometry, stretched along each connection.
     gl!.uniform3fv(color, bondColor);
-    for (const [a, b] of modelBonds) {
+    for (const { a, b, helix } of connections) {
+      const formation = Math.min(bodies[a].scatter, bodies[b].scatter);
+      // Bring in the helix rails only as atoms approach their paired positions.
+      const connection = helix ? Math.max(0, (formation - .45) / .55) : 1 - formation;
+      if (connection < .02) continue;
       const start = bodies[a].position, end = bodies[b].position;
       const delta = end.map((value, axis) => value - start[axis]);
       const length = Math.hypot(...delta);
@@ -136,7 +144,7 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
       for (let axis=0;axis<3;axis++) x[axis] /= magnitude;
       const z = [x[1]*y[2]-x[2]*y[1], x[2]*y[0]-x[0]*y[2], x[0]*y[1]-x[1]*y[0]];
       gl!.uniformMatrix3fv(basis, false, new Float32Array([...x,...y,...z]));
-      gl!.uniform3f(scale, config.bondRadius, length / 2, config.bondRadius);
+      gl!.uniform3f(scale, config.bondRadius * connection * connection, length / 2, config.bondRadius * connection * connection);
       gl!.uniform3f(center, (start[0]+end[0])/2, (start[1]+end[1])/2, (start[2]+end[2])/2);
       gl!.drawElements(gl!.TRIANGLES, indices.length, gl!.UNSIGNED_SHORT, 0);
     }
@@ -199,14 +207,16 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     } else { cancelAnimationFrame(frame); frame = 0; previous = 0; }
   }
   function move(event: PointerEvent) {
+    if (preference.matches) return;
     const bounds = canvas.getBoundingClientRect();
     const half = Math.tan(fov / 2) * config.cameraDistance / Math.min(1, aspect);
     pointer.x = ((event.clientX - bounds.left) / bounds.width * 2 - 1) * half * aspect;
     pointer.y = (1 - (event.clientY - bounds.top) / bounds.height * 2) * half;
     pointer.active = true;
-    if (preference.matches) { stepSphereBodies(bodies, .033, time, pointer); draw(); }
+
   }
   function leave() { pointer.active = false; }
+  function release(event: PointerEvent) { if (event.pointerType !== 'mouse') leave(); }
   function cycle() {
     accent = (accent + 1) % config.inspectionAtoms.length;
     if (preference.matches) {
@@ -226,7 +236,9 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
   const visibilityObserver = typeof IntersectionObserver !== 'undefined'
     ? new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }) : null;
   visibilityObserver?.observe(canvas);
+  canvas.addEventListener('pointerenter', move);
   canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointerleave', leave);
   canvas.addEventListener('pointercancel', leave);
   canvas.addEventListener('click', cycle);
@@ -239,7 +251,9 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     cancelAnimationFrame(frame);
     resizeObserver?.disconnect(); visibilityObserver?.disconnect();
     window.removeEventListener('resize', resize);
+    canvas.removeEventListener('pointerenter', move);
     canvas.removeEventListener('pointermove', move);
+    canvas.removeEventListener('pointerup', release);
     canvas.removeEventListener('pointerleave', leave);
     canvas.removeEventListener('pointercancel', leave);
     canvas.removeEventListener('click', cycle);

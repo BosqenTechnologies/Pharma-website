@@ -6,19 +6,19 @@ export interface EditorialImage {
 }
 const preparation: EditorialImage = {
   src: '/images/research-pipette.png',
-  alt: 'Illustrative close-up of laboratory sample preparation with a micropipette and vials',
+  alt: 'close-up of laboratory sample preparation with a micropipette and vials',
   caption: 'Careful preparation. Considered questions.',
   position: '60% center',
 };
 const observation: EditorialImage = {
   src: '/images/research-vial.png',
-  alt: 'Illustrative sample vial beside analytical laboratory equipment',
+  alt: 'sample vial beside analytical laboratory equipment',
   caption: 'A closer look at the evidence.',
   position: '75% center',
 };
 const instrumentation: EditorialImage = {
   src: '/images/research-instrument.png',
-  alt: 'Illustrative chromatography instrument with sample vials and precision tubing',
+  alt: 'chromatography instrument with sample vials and precision tubing',
   caption: 'The tools behind an analytical question.',
   position: '65% center',
 };
@@ -45,7 +45,7 @@ export const insightVisuals: Record<string, EditorialImage> = {
   nitrosamines: instrumentation,
 };
 export const visualCopy = {
-  note: 'Illustrative imagery · Not photographs of company facilities',
+
   apparatus: {
     eyebrow: 'EXPLORE BY TECHNIQUE',
     title: 'Start with the analytical question.',

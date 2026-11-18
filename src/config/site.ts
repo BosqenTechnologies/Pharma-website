@@ -8,8 +8,8 @@ export const site: SiteConfig = {
 };
 export const shared = {
     copyrightYear: '2026', mainNavigation: 'Main navigation', mobileNavigation: 'Mobile navigation', skip: 'Skip to content', openMenu: 'Open navigation', closeMenu: 'Close navigation',
-    prototype: 'Design preview · Temporary brand · Illustrative imagery',
-    draft: 'Draft content', draftArea: 'Explore the question',
-    footer: { navigation: 'Explore', expertise: 'Expertise', research: 'Research', contact: 'Get in touch', legal: 'All rights reserved.', note: 'Temporary identity and sample contact details for design review.' },
+
+     researchArea: 'Explore the question',
+    footer: { navigation: 'Explore', expertise: 'Expertise', research: 'Research', contact: 'Get in touch', legal: 'All rights reserved.', },
     learn: 'Explore this area', contact: 'Discuss this topic', back: 'All insights',
 };

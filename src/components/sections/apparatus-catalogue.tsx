@@ -66,7 +66,7 @@ export function ApparatusCatalogue({ initialQuery = '' }: { initialQuery?: strin
         <span>{copy.page} {page} {copy.of} {pageCount}</span>
         <button disabled={page === pageCount} onClick={() => setPage(value => value + 1)}>{copy.next} →</button>
       </nav>}
-      <p className="fine-print">{copy.note}</p>
+
     </div>
   );
 }

@@ -24,3 +24,11 @@ export const modelBonds: readonly (readonly [number, number])[] = [
   [6,7],[7,8],[8,9],[9,10],[10,11],[11,6],
   [0,9], [3,12], [2,13], [4,14], [6,15], [7,16], [11,17],
 ];
+
+// Two continuous rails joined by paired rungs for the hover formation.
+export const helixBonds: readonly (readonly [number, number])[] = modelAtoms.flatMap((_, index) => {
+  const bonds: [number, number][] = [];
+  if (index % 2 === 0 && index + 1 < modelAtoms.length) bonds.push([index, index + 1]);
+  if (index + 2 < modelAtoms.length) bonds.push([index, index + 2]);
+  return bonds;
+});
