@@ -1,4 +1,4 @@
-import { capsuleBonds, modelBonds } from '@/lib/molecular-model';
+import { capsuleBonds, capsulePoint, modelBonds } from '@/lib/molecular-model';
 import { sphereScene as config } from '@/config/sphere-scene';
 import { createSphereBodies, stepSphereBodies, type SpherePointer } from '@/lib/sphere-physics';
 
@@ -116,6 +116,11 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     ...capsuleBonds.map(([a, b]) => ({ a, b, capsule: true })),
   ];
   const colors = bodies.map(body => rgb(body.accent ? config.accents[0] : body.light ? config.light : config.core));
+  const capsuleColors = bodies.map((_, index) => {
+    const [x, y] = capsulePoint(index, bodies.length);
+    const upperHalf = x * Math.sin(-.38) + y * Math.cos(-.38) > 0;
+    return rgb(upperHalf ? config.capsule.top : config.capsule.bottom);
+  });
   const pointer: SpherePointer = { x: 0, y: 0, active: false };
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let accent = 0, previous = 0, time = 0, frame = 0, visible = true, disposed = false;
@@ -195,8 +200,11 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     previous = now; time += dt;
     stepSphereBodies(bodies, dt, time, pointer);
     bodies.forEach((body, index) => {
-      const target = rgb(index === config.inspectionAtoms[accent] ? config.accents[0] : body.light ? config.light : config.core);
-      for (let axis = 0; axis < 3; axis++) colors[index][axis] += (target[axis] - colors[index][axis]) * (1 - Math.exp(-dt * 5));
+      const molecularColor = rgb(index === config.inspectionAtoms[accent] ? config.accents[0] : body.light ? config.light : config.core);
+      for (let axis = 0; axis < 3; axis++) {
+        const target = molecularColor[axis] + (capsuleColors[index][axis] - molecularColor[axis]) * body.scatter;
+        colors[index][axis] += (target - colors[index][axis]) * (1 - Math.exp(-dt * 5));
+      }
     });
     draw();
     frame = requestAnimationFrame(tick);

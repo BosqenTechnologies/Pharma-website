@@ -6,6 +6,7 @@ export const sphereScene = {
   core: '#42b9ed',
   light: '#f3fbff',
   bond: '#c8e3ee',
+  capsule: { top: '#ffffff', bottom: '#269de8' },
   bondRadius: .085,
   cameraDistance: 30,
   fieldOfView: 17.5,
