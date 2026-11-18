@@ -25,10 +25,28 @@ export const modelBonds: readonly (readonly [number, number])[] = [
   [0,9], [3,12], [2,13], [4,14], [6,15], [7,16], [11,17],
 ];
 
-// Two continuous rails joined by paired rungs for the hover formation.
-export const helixBonds: readonly (readonly [number, number])[] = modelAtoms.flatMap((_, index) => {
-  const bonds: [number, number][] = [];
-  if (index % 2 === 0 && index + 1 < modelAtoms.length) bonds.push([index, index + 1]);
-  if (index + 2 < modelAtoms.length) bonds.push([index, index + 2]);
-  return bonds;
-});
+// Capsule outline plus a centre seam for the hover formation.
+export const capsuleBonds: readonly (readonly [number, number])[] = [
+  ...modelAtoms.map((_, index) => [index, (index + 1) % modelAtoms.length] as const),
+  [0, modelAtoms.length / 2],
+];
+
+export function capsulePoint(index: number, count: number): Point3 {
+  const radius = 1.4, halfStraight = 1.45;
+  const arc = Math.PI * radius;
+  let distance = index / count * (2 * arc + 4 * halfStraight);
+  if (distance < halfStraight) return [radius, distance, 0];
+  distance -= halfStraight;
+  if (distance < arc) {
+    const angle = distance / radius;
+    return [radius * Math.cos(angle), halfStraight + radius * Math.sin(angle), 0];
+  }
+  distance -= arc;
+  if (distance < 2 * halfStraight) return [-radius, halfStraight - distance, 0];
+  distance -= 2 * halfStraight;
+  if (distance < arc) {
+    const angle = Math.PI + distance / radius;
+    return [radius * Math.cos(angle), -halfStraight + radius * Math.sin(angle), 0];
+  }
+  return [radius, -halfStraight + distance - arc, 0];
+}

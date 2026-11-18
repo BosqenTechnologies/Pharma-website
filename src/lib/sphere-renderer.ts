@@ -1,4 +1,4 @@
-import { helixBonds, modelBonds } from '@/lib/molecular-model';
+import { capsuleBonds, modelBonds } from '@/lib/molecular-model';
 import { sphereScene as config } from '@/config/sphere-scene';
 import { createSphereBodies, stepSphereBodies, type SpherePointer } from '@/lib/sphere-physics';
 
@@ -112,8 +112,8 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
   gl.clearColor(0, 0, 0, 0);
   const bodies = createSphereBodies(config.count);
   const connections = [
-    ...modelBonds.map(([a, b]) => ({ a, b, helix: false })),
-    ...helixBonds.map(([a, b]) => ({ a, b, helix: true })),
+    ...modelBonds.map(([a, b]) => ({ a, b, capsule: false })),
+    ...capsuleBonds.map(([a, b]) => ({ a, b, capsule: true })),
   ];
   const colors = bodies.map(body => rgb(body.accent ? config.accents[0] : body.light ? config.light : config.core));
   const pointer: SpherePointer = { x: 0, y: 0, active: false };
@@ -128,10 +128,10 @@ export function mountSphereScene(canvas: HTMLCanvasElement) {
     gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT);
     // Render rounded bonds using the same geometry, stretched along each connection.
     gl!.uniform3fv(color, bondColor);
-    for (const { a, b, helix } of connections) {
+    for (const { a, b, capsule } of connections) {
       const formation = Math.min(bodies[a].scatter, bodies[b].scatter);
-      // Bring in the helix rails only as atoms approach their paired positions.
-      const connection = helix ? Math.max(0, (formation - .45) / .55) : 1 - formation;
+      // Bring in the capsule outline only as atoms approach their paired positions.
+      const connection = capsule ? Math.max(0, (formation - .45) / .55) : 1 - formation;
       if (connection < .02) continue;
       const start = bodies[a].position, end = bodies[b].position;
       const delta = end.map((value, axis) => value - start[axis]);

@@ -1,4 +1,4 @@
-import { modelAtoms, type Point3 } from './molecular-model.ts';
+import { capsulePoint, modelAtoms, type Point3 } from './molecular-model.ts';
 
 export interface SphereBody {
   position: Point3;
@@ -17,7 +17,7 @@ export function createSphereBodies(count: number): SphereBody[] {
   }));
 }
 
-/** Ease between the rotating scaffold and a rotating double-helix pattern. */
+/** Ease between the rotating scaffold and a gently tilted capsule pattern. */
 export function stepSphereBodies(bodies: SphereBody[], elapsed: number, time: number, pointer: SpherePointer) {
   const dt = Math.min(.05, Math.max(0, elapsed));
   const yaw = .35 + Math.sin(time * .18) * .45 + (pointer.active ? pointer.x * .075 : 0);
@@ -29,16 +29,14 @@ export function stepSphereBodies(bodies: SphereBody[], elapsed: number, time: nu
     const rx = x * Math.cos(yaw) + z * Math.sin(yaw);
     const rz = -x * Math.sin(yaw) + z * Math.cos(yaw);
     const target = [rx, y * Math.cos(pitch) - rz * Math.sin(pitch), y * Math.sin(pitch) + rz * Math.cos(pitch)];
-    // Each adjacent pair forms opposite sides of a double helix.
-    const pair = Math.floor(index / 2);
-    const levels = Math.ceil(bodies.length / 2);
-    const progress = levels > 1 ? pair / (levels - 1) : .5;
-    const angle = progress * Math.PI * 2.5 + time * .16 + pointer.x * .03;
-    const side = index % 2 === 0 ? 1 : -1;
+    const [px, py] = capsulePoint(index, bodies.length);
+    const tilt = -.38 + Math.sin(time * .24) * .06;
+    const turn = .22 + Math.sin(time * .3) * .18 + pointer.x * .025;
+    const tiltedX = px * Math.cos(tilt) - py * Math.sin(tilt);
     const pattern = [
-      Math.cos(angle) * 1.65 * side,
-      (progress - .5) * 6.4,
-      Math.sin(angle) * 1.65 * side,
+      tiltedX * Math.cos(turn),
+      px * Math.sin(tilt) + py * Math.cos(tilt),
+      -tiltedX * Math.sin(turn),
     ];
     for (let axis = 0; axis < 3; axis++) {
       const destination = target[axis] + (pattern[axis] - target[axis]) * body.scatter;

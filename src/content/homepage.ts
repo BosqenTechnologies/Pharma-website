@@ -1,7 +1,7 @@
 export const homepage = {
   hero: {
     spheres: {
-      instructions: 'Abstract ball-and-stick molecular model. Hover to arrange the atoms into a rotating double helix; move the pointer away to reassemble the molecular chain. Click, or focus and press Enter or Space, to highlight another atom.',
+      instructions: 'Abstract ball-and-stick molecular model. Hover to arrange the atoms into a gently tilted capsule shape; move the pointer away to reassemble the molecular chain. Click, or focus and press Enter or Space, to highlight another atom.',
     },
     eyebrow: 'AVENOR RESEARCH / IMPURITY SCIENCE',
     title: 'A closer look.',
