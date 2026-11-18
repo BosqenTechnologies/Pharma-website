@@ -1,3 +1,4 @@
+import { MaskedText } from '@/components/ui/masked-text';
 import { EditorialImage } from '@/components/ui/editorial-image';
 import type { EditorialImage as ImageData } from '@/content/visuals';
 import Link from 'next/link';
@@ -12,11 +13,11 @@ export function Button({ link, secondary = false }: {
 export function Heading({ data, children }: {
     data: SectionHeading;
     children?: React.ReactNode;
-}) { return <div className="section-heading"><p className="eyebrow">{data.eyebrow}</p><h2>{data.title}</h2>{data.description && <p className="body-copy">{data.description}</p>}{children}</div>; }
+}) { return <div className="section-heading"><p className="eyebrow">{data.eyebrow}</p><h2><MaskedText text={data.title}/></h2>{data.description && <p className="body-copy">{data.description}</p>}{children}</div>; }
 export function PageHero({ data, image }: { data: SectionHeading; image?: ImageData }) {
     return <section className={`page-hero ${image ? 'page-hero-illustrated' : ''}`}>
         <div className="container page-hero-layout">
-            <div className="page-hero-copy"><p className="eyebrow">{data.eyebrow}</p><h1>{data.title}</h1>{data.description && <p>{data.description}</p>}</div>
+            <div className="page-hero-copy"><p className="eyebrow">{data.eyebrow}</p><h1><MaskedText text={data.title}/></h1>{data.description && <p>{data.description}</p>}</div>
             {image && <EditorialImage image={image} className="page-hero-image"/>}
         </div>
     </section>;

@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useListMotion } from '@/components/ui/use-list-motion';
 import { apparatus, apparatusContent as copy } from '@/content/apparatus';
 import { getCataloguePage, searchApparatus } from '@/lib/apparatus';
 
@@ -15,7 +16,11 @@ export function ApparatusCatalogue({ initialQuery = '' }: { initialQuery?: strin
   const filtered = searchApparatus(apparatus, query, category === copy.all ? undefined : category);
   const { pageCount, items: visible } = getCataloguePage(filtered, page, PAGE_SIZE);
 
+  const list = useRef<HTMLDivElement>(null);
+  const capture = useListMotion(list, `${query}:${category}:${page}`);
+
   function reset() {
+    capture();
     setQuery('');
     setCategory(copy.all);
     setPage(1);
@@ -27,11 +32,11 @@ export function ApparatusCatalogue({ initialQuery = '' }: { initialQuery?: strin
         <label>
           <span>{copy.searchLabel}</span>
           <input type="search" value={query} placeholder={copy.searchPlaceholder}
-            onChange={event => { setQuery(event.target.value); setPage(1); }} />
+            onChange={event => { capture(); setQuery(event.target.value); setPage(1); }} />
         </label>
         <label>
           <span>{copy.categoryLabel}</span>
-          <select value={category} onChange={event => { setCategory(event.target.value); setPage(1); }}>
+          <select value={category} onChange={event => { capture(); setCategory(event.target.value); setPage(1); }}>
             {categories.map(value => <option key={value}>{value}</option>)}
           </select>
         </label>
@@ -43,9 +48,9 @@ export function ApparatusCatalogue({ initialQuery = '' }: { initialQuery?: strin
       <div className="catalogue-columns" aria-hidden="true">
         <span>{copy.columns.instrument}</span><span>{copy.columns.technique}</span><span>{copy.columns.overview}</span>
       </div>
-      <div className="instrument-list">
+      <div ref={list} className="instrument-list">
         {visible.map(item => (
-          <details className="instrument-entry" key={item.id}>
+          <details className="instrument-entry" data-list-key={item.id} key={item.id}>
             <summary>
               <span className="instrument-name"><small>{item.id}</small>{item.name}</span>
               <span className="instrument-category">{item.category}</span>
@@ -62,9 +67,9 @@ export function ApparatusCatalogue({ initialQuery = '' }: { initialQuery?: strin
       </div>
       {filtered.length === 0 && <div className="empty-state"><h2>{copy.empty}</h2><button className="button" onClick={reset}>{copy.reset}</button></div>}
       {pageCount > 1 && <nav className="catalogue-pagination" aria-label={copy.page}>
-        <button disabled={page === 1} onClick={() => setPage(value => value - 1)}>← {copy.previous}</button>
+        <button disabled={page === 1} onClick={() => { capture(); setPage(value => value - 1); }}>← {copy.previous}</button>
         <span>{copy.page} {page} {copy.of} {pageCount}</span>
-        <button disabled={page === pageCount} onClick={() => setPage(value => value + 1)}>{copy.next} →</button>
+        <button disabled={page === pageCount} onClick={() => { capture(); setPage(value => value + 1); }}>{copy.next} →</button>
       </nav>}
 
     </div>

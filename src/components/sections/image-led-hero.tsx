@@ -16,7 +16,7 @@ export function ImageLedHero() {
       <SphereBannerScene/>
       <div className="container film-content">
         <p className="eyebrow">{copy.eyebrow}</p>
-        <h1>{copy.title}<br/><span>{copy.accent}</span></h1>
+        <h1><span className="hero-line"><span className="hero-line-content">{copy.title}</span></span><span className="hero-line hero-line-accent"><span className="hero-line-content">{copy.accent}</span></span></h1>
         <p className="film-description">{copy.description}</p>
         <div className="actions"><Button link={copy.primary}/><Button link={copy.secondary} secondary/></div>
       </div>

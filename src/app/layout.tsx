@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { site, shared } from '@/config/site';
 import { typography } from '@/config/typography';
 import { SiteHeader } from '@/components/layout/site-header';
+import { SiteMotion } from '@/components/layout/site-motion';
 import { SiteFooter } from '@/components/layout/site-footer';
 import './globals.css';
 
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <body>
       <a className="skip-link" href="#main-content">{shared.skip}</a>
       <SiteHeader/>
-      <main id="main-content">{children}</main>
+      <main id="main-content"><SiteMotion>{children}</SiteMotion></main>
       <SiteFooter/>
     </body>
   </html>;
