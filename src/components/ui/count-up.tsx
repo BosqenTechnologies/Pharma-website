@@ -1,0 +1,51 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+
+export function CountUp({ value }: { value: string }) {
+  const element = useRef<HTMLElement>(null);
+  const number = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const target = element.current;
+    const display = number.current;
+    const match = value.match(/^(\d+)(.*)$/);
+    if (!target || !display || !match) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches || !('IntersectionObserver' in window)) return;
+    const total = Number(match[1]);
+    const suffix = match[2];
+    let frame = 0;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .6)) return;
+      observer.disconnect();
+      const start = performance.now();
+      display.textContent = `0${suffix}`;
+      function update(now: number) {
+        const progress = Math.min(1, (now - start) / 1800);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        display!.textContent = `${Math.round(total * eased)}${suffix}`;
+        if (progress < 1) frame = requestAnimationFrame(update);
+      }
+      frame = requestAnimationFrame(update);
+    }, { threshold: .6 });
+    function finish() {
+      if (!preference.matches) return;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      display!.textContent = value;
+    }
+    observer.observe(target);
+    preference.addEventListener('change', finish);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      preference.removeEventListener('change', finish);
+    };
+  }, [value]);
+
+  return <strong ref={element} style={{ fontVariantNumeric: 'tabular-nums' }}>
+    <span className="sr-only">{value}</span>
+    <span ref={number} aria-hidden="true">{value}</span>
+  </strong>;
+}

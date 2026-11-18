@@ -4,6 +4,7 @@ import { homepage as copy } from '@/content/homepage';
 import { expertise } from '@/content/expertise';
 import { insights } from '@/content/insights';
 import { home } from '@/content/home';
+import { CountUp } from '@/components/ui/count-up';
 import { ChallengeForm } from '@/components/forms/challenge-form';
 import { Button, Arrow } from '@/components/ui/primitives';
 import { ImageLedHero } from './image-led-hero';
@@ -35,7 +36,7 @@ export function RebuiltHomepage() {
     <section className="section instrument-feature">
       <div className="container instrument-feature-grid">
         <div><p className="eyebrow">{copy.apparatus.eyebrow}</p><h2>{copy.apparatus.title}</h2><p>{copy.apparatus.description}</p><Button link={copy.apparatus.link}/></div>
-        <div className="instrument-count" data-reveal-order="1"><strong>{copy.apparatus.number}</strong><span>{copy.apparatus.numberLabel}</span><div className="instrument-techniques">{copy.apparatus.items.map((item, index) => <Link href={`/apparatus?q=${encodeURIComponent(item)}#apparatus-catalogue`} key={item}><span>0{index + 1}</span>{item}<Arrow/></Link>)}</div></div>
+        <div className="instrument-count" data-reveal-order="1"><CountUp value={copy.apparatus.number}/><span>{copy.apparatus.numberLabel}</span><div className="instrument-techniques">{copy.apparatus.items.map((item, index) => <Link href={`/apparatus?q=${encodeURIComponent(item)}#apparatus-catalogue`} key={item}><span>0{index + 1}</span>{item}<Arrow/></Link>)}</div></div>
       </div>
 
     </section>
