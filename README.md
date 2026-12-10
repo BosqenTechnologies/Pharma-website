@@ -158,3 +158,5 @@ Navigation retains its original layout, with underline motion, a scroll-responsi
 GSAP/ScrollTrigger were requested, but no local package was available and registry access failed with DNS resolution errors. This pass uses the browser Web Animations API and IntersectionObserver without adding dependencies. Lint, production build and the existing motion/catalogue tests pass. Live desktop/mobile visual QA is pending: the environment rejected the preview server with `listen EPERM`, and the browser access host was unavailable.
 
 Text and image entrance triggers are now retired after their first reveal. Nested reveal targets are also guarded against duplicate entrances, and the 600+ counter counts up once per mount before remaining at its final value. Scrolling away and back no longer resets visible content.
+#   P h a r m a - w e b s i t e  
+ 
