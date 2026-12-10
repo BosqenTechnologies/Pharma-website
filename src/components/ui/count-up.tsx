@@ -19,14 +19,9 @@ export function CountUp({ value }: { value: string }) {
     let played = false;
     const observer = new IntersectionObserver(entries => {
       const entry = entries[0];
-      if (!entry.isIntersecting) {
-        played = false;
-        cancelAnimationFrame(frame);
-        display.textContent = value;
-        return;
-      }
-      if (played || entry.intersectionRatio < .35 || preference.matches) return;
+      if (!entry.isIntersecting || played || entry.intersectionRatio < .35 || preference.matches) return;
       played = true;
+      observer.disconnect();
       const start = performance.now();
       display.textContent = `0${suffix}`;
       function update(now: number) {
@@ -39,6 +34,7 @@ export function CountUp({ value }: { value: string }) {
     }, { threshold: [0, .35], rootMargin: '0px 0px -10% 0px' });
     function finish() {
       if (!preference.matches) return;
+      observer.disconnect();
       cancelAnimationFrame(frame);
       display!.textContent = value;
     }

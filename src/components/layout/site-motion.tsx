@@ -18,8 +18,7 @@ export function SiteMotion({ children }: { children: React.ReactNode }) {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-width: 760px)');
     const known = new WeakSet<Element>();
-    const entered = new WeakSet<Element>();
-    const playedImages = new WeakSet<Element>();
+    const revealed = new WeakSet<Element>();
     const animations = new Map<Animation, Element>();
     const imageLayers = new Set<HTMLElement>();
     let scrollFrame = 0, scanFrame = 0;
@@ -36,10 +35,9 @@ export function SiteMotion({ children }: { children: React.ReactNode }) {
     }
 
     function reveal(element: HTMLElement, delay = 0) {
-      if (preference.matches || element.closest('details:not([open]) .expertise-panel, .instrument-details')) return;
+      if (revealed.has(element) || preference.matches || element.closest('details:not([open]) .expertise-panel, .instrument-details')) return;
+      revealed.add(element);
       if (element.matches(imageSelector)) {
-        if (playedImages.has(element)) return;
-        playedImages.add(element);
         animate(element, [
           { clipPath: 'inset(0 0 100% 0)' },
           { clipPath: 'inset(0 0 0% 0)' },
@@ -77,15 +75,12 @@ export function SiteMotion({ children }: { children: React.ReactNode }) {
     }
 
     const observer = new IntersectionObserver(entries => {
-      const incoming = entries.filter(entry => entry.isIntersecting && !entered.has(entry.target));
+      const incoming = entries.filter(entry => entry.isIntersecting && !revealed.has(entry.target));
       incoming.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       incoming.forEach((entry, index) => {
-        entered.add(entry.target);
+        // Retire the trigger permanently; viewport-edge jitter cannot restart it.
+        observer.unobserve(entry.target);
         reveal(entry.target as HTMLElement, Math.min(index, 4) * (compact.matches ? motion.mobileStagger : motion.stagger));
-      });
-      entries.forEach(entry => {
-        // Text replays on a fresh visit; images keep their settled composition.
-        if (!entry.isIntersecting) entered.delete(entry.target);
       });
     }, { threshold: .12, rootMargin: '0px 0px -7% 0px' });
 
